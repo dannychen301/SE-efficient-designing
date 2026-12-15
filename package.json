@@ -1,0 +1,23 @@
+{
+  "name": "se-design-engine",
+  "version": "0.1.0-alpha.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "test:placement": "node --experimental-strip-types scripts/placement-hit-regression.mjs && node scripts/placement-mount-face-regression.mjs && node scripts/vanilla-stator-placement-regression.mjs",
+    "test:native-assets": "node --experimental-strip-types scripts/native-assets-regression.mjs",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "tex-decoder": "^2.0.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.180.0",
+    "@xmldom/xmldom": "^0.9.12",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.12"
+  },
+  "license": "MIT"
+}

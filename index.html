@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101315" />
+    <title>SE Design Engine</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">SE</span><div><b>SE DESIGN ENGINE</b><small>MECHANICAL DESIGN WORKSPACE</small></div></div>
+        <input id="project-name" aria-label="工程名称" value="未命名设计" />
+        <div class="top-actions">
+          <button id="undo" class="icon-btn" title="撤销 Ctrl+Z">↶</button><button id="redo" class="icon-btn" title="重做 Ctrl+Y">↷</button>
+          <button id="new-project" class="btn quiet">新建设计</button><button id="open-project" class="btn quiet">打开工程</button><button id="save-project" class="btn quiet">保存工程</button>
+          <button id="import-blueprint" class="btn quiet">导入蓝图</button><button id="export-blueprint" class="btn primary">导出 .sbc</button>
+          <input id="file-project" type="file" accept=".sede.json,.json,application/json" hidden />
+          <input id="file-blueprint" type="file" accept=".sbc,.xml,text/xml,application/xml" hidden />
+        </div>
+      </header>
+      <main class="workspace">
+        <aside class="left panel">
+          <div class="panel-heading"><div><span class="eyebrow">DESIGN STRUCTURE</span><h2>装配体</h2></div><button id="add-component" class="small-icon" title="新建组件">＋</button></div>
+          <div id="tree" class="tree"></div>
+          <div class="section-heading"><span class="eyebrow">BLOCK LIBRARY</span><button id="add-grid" class="text-button">＋ 网格</button></div>
+          <label class="search"><span>⌕</span><input id="catalog-search" placeholder="搜索方块或输入 Subtype" /></label>
+          <details class="content-settings"><summary>本机 Content 目录</summary>
+            <label for="content-path">目录绝对路径</label>
+            <input id="content-path" type="text" placeholder="D:/.../SpaceEngineers/Content" spellcheck="false" />
+            <button id="load-game-catalog" class="text-button">连接并读取</button>
+          </details>
+          <div id="catalog" class="catalog"></div>
+          <div class="asset-note"><span class="status-dot"></span><div><b id="asset-library-title">本机资源</b><small id="asset-library-status">正在连接本机 Content 目录</small></div></div>
+        </aside>
+        <section class="center">
+          <div id="viewport-toolbar" class="view-toolbar">
+            <div class="view-group"><button data-view="iso" class="view-btn active">等轴测</button><button data-view="front" class="view-btn">前</button><button data-view="side" class="view-btn">右</button><button data-view="top" class="view-btn">上</button></div>
+            <div class="toolbar-divider"></div>
+            <button id="fit-view" class="view-btn">⌗ 适配</button>
+            <button id="toggle-projection" class="view-btn" aria-pressed="false" title="切换透视 / 平行投影">透视</button>
+            <button id="toggle-collision" class="view-btn collision-toggle" aria-pressed="false" title="显示近似包络：按方块尺寸估算，不代表游戏原始碰撞网格">近似包络</button>
+            <button id="cancel-placement" class="view-btn danger" hidden>× 取消放置</button>
+            <div class="rotation-tools" role="group" aria-label="绕坐标轴旋转放置方块">
+              <span class="rotation-label">旋转</span>
+              <button id="rotate-x" class="view-btn axis-rotate" title="绕 X 轴旋转；Home / End"><b>X</b><kbd>Home/End</kbd></button>
+              <button id="rotate-y" class="view-btn axis-rotate" title="绕 Y 轴旋转；Page Up / Page Down"><b>Y</b><kbd>PgUp/PgDn</kbd></button>
+              <button id="rotate-z" class="view-btn axis-rotate" title="绕 Z 轴旋转；Insert / Delete"><b>Z</b><kbd>Ins/Del</kbd></button>
+            </div>
+            <div class="toolbar-spacer"></div>
+            <button id="copy-block" class="view-btn">⧉ 复制</button><button id="placement-face" class="view-btn" hidden>接触面</button><button id="rotate-block" class="view-btn">⟳ 旋转</button><button id="delete-block" class="view-btn danger">⌫ 删除</button>
+            <span id="view-status" class="view-status">无选择 · 大型网格</span>
+          </div>
+          <canvas id="viewport"></canvas>
+          <div class="view-overlay top-left"><span class="live-dot"></span> LOCAL DESIGN SESSION</div>
+          <div id="placement-readout" class="view-overlay top-right placement-readout" aria-live="polite">就绪</div>
+          <div class="view-overlay bottom-left placement-legend" aria-label="放置和 MountPoint 图例">
+            <span class="placement-help"><b>放置</b> 点高亮安装面连接；空白处仅放当前网格首块。<kbd>R</kbd> 旋转 90° <kbd>Shift+R</kbd> 换接触面</span>
+            <span class="mount-legend"><i class="legend-chip grid-chip"></i> 当前网格 <i class="legend-chip default-chip"></i> 默认安装面 <i class="legend-chip alternate-chip"></i> 其他 MountPoint <i class="legend-chip zero-direction-chip"></i> 转子 0° 方向</span>
+          </div>
+          <div id="toast" class="toast" role="status"></div>
+          <section class="timeline panel">
+            <div class="timeline-head"><div><span class="eyebrow">MOTION STUDY</span><h3>姿态与动画</h3></div><div class="timeline-controls"><button id="capture-pose" class="btn quiet">＋ 保存姿态</button><button id="capture-key" class="btn quiet">＋ 设为关键帧</button><button id="play-animation" class="btn primary">▶ 预览</button></div></div>
+            <div class="timeline-track-wrap"><div class="frame-ruler"><span>0</span><span>30</span><span>60</span><span>90</span><span>120 帧</span></div><input id="frame-slider" type="range" min="0" max="120" value="0" /><div id="keyframes" class="keyframes"></div></div>
+            <div id="poses" class="pose-list"></div>
+          </section>
+        </section>
+        <aside class="right panel">
+          <div class="panel-heading"><div><span class="eyebrow">PROPERTIES</span><h2 id="inspector-title">工程属性</h2></div><span class="panel-menu">•••</span></div>
+          <div id="inspector" class="inspector"></div>
+          <div class="joint-section"><div class="section-heading compact"><div><span class="eyebrow">KINEMATIC CHAIN</span><h3>机械关节 <span id="joint-count" class="count-badge">0</span></h3></div><button id="add-joint" class="text-button">＋ 添加</button></div><div id="joint-list" class="joint-list"></div></div>
+          <div class="integrity-note"><div class="note-icon">i</div><div><b>工程状态</b><p>运动为运动学预览。转子基座会自动生成转子头网格；转子头仅顶面可接方块。导出的 TopBlockId 与关节字段仍需在游戏中复核。</p><p id="mountpoint-status" class="collision-status">正在检查方块安装面…</p><p id="collision-status" class="collision-status">正在检查占位几何…</p><button id="show-validation" class="link-button">查看校验范围 →</button></div></div>
+        </aside>
+      </main>
+      <footer class="statusbar"><span><i class="status-dot"></i> 离线工作 · 不连接游戏</span><span id="selection-status">未选择方块</span><span>SEDE PROJECT · v0.1</span></footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

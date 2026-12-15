@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.vite/
+.sede-local.json
+.env*
+!.env.example

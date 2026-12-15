@@ -1,0 +1,30 @@
+{
+  "status": "offline_export_checked_game_unverified",
+  "game_verification": {
+    "status": "not_loaded",
+    "note": "Space Engineers launched to the main menu, but UI input could not activate New Game. No world was created and this blueprint was not loaded.",
+    "checked": "2026-12-13"
+  },
+  "grids": 2,
+  "blocks": 4,
+  "rotor_axis": "vertical / grid +Y",
+  "rotor_top_mount_cell": [
+    0,
+    1,
+    0
+  ],
+  "rotor_displacement_m": 0.05,
+  "rotor_lock": false,
+  "target_velocity": 0,
+  "joint_limits_degrees": [
+    -180,
+    180
+  ],
+  "checks": [
+    "TopBlockId / ParentEntityId match",
+    "armor mounted above rotor head",
+    "unlocked zero-speed rotor",
+    "DummyDisplacement retained",
+    "SEDE SBC import round trip"
+  ]
+}

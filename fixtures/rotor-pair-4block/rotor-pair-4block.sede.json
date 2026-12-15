@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "name": "SEDE Large Rotor Mountpoint Demo",
+  "grids": [
+    {
+      "id": "10001",
+      "entityId": "10001",
+      "name": "Rotor Base Grid",
+      "size": "Large",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "blocks": [
+        {
+          "id": "11001",
+          "type": "CubeBlock",
+          "subtype": "LargeBlockArmorBlock",
+          "min": [
+            0,
+            0,
+            0
+          ],
+          "forward": "Forward",
+          "up": "Up",
+          "name": "Stator Side Support",
+          "dimensions": [
+            1,
+            1,
+            1
+          ],
+          "color": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "11002",
+          "type": "MotorStator",
+          "subtype": "LargeStator",
+          "min": [
+            1,
+            0,
+            0
+          ],
+          "forward": "Forward",
+          "up": "Up",
+          "name": "Vertical Rotor Stator",
+          "dimensions": [
+            1,
+            2,
+            1
+          ],
+          "color": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "10002",
+      "entityId": "10002",
+      "name": "Rotor Head Grid",
+      "size": "Large",
+      "position": [
+        2.5,
+        0.47086422440000003,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "blocks": [
+        {
+          "id": "11003",
+          "type": "MotorRotor",
+          "subtype": "LargeRotor",
+          "min": [
+            0,
+            0,
+            0
+          ],
+          "forward": "Forward",
+          "up": "Up",
+          "name": "Rotor Top",
+          "dimensions": [
+            1,
+            1,
+            1
+          ],
+          "color": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "11004",
+          "type": "CubeBlock",
+          "subtype": "LargeBlockArmorBlock",
+          "min": [
+            0,
+            1,
+            0
+          ],
+          "forward": "Forward",
+          "up": "Up",
+          "name": "Armor On Rotor Top",
+          "dimensions": [
+            1,
+            1,
+            1
+          ],
+          "color": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "component-rotor-demo",
+      "name": "Rotor Mountpoint Demo",
+      "parentId": null,
+      "gridIds": [
+        "10001",
+        "10002"
+      ]
+    }
+  ],
+  "joints": [
+    {
+      "id": "joint-large-stator-demo",
+      "name": "Vertical Rotor Joint",
+      "kind": "rotor",
+      "baseGridId": "10001",
+      "topGridId": "10002",
+      "baseBlockId": "11002",
+      "topBlockId": "11003",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "pivot": [
+        3.75,
+        1.6708642244,
+        1.25
+      ],
+      "min": -180,
+      "max": 180,
+      "angle": 0,
+      "referenceAngle": 0,
+      "displacement": 0.05,
+      "referenceDisplacement": 0.05,
+      "fixed": false
+    }
+  ],
+  "poses": []
+}
