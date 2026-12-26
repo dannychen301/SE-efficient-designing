@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#101315" />
+    <link rel="icon" type="image/svg+xml" href="/src/ui/mark.svg" />
     <title>SE Design Engine</title>
   </head>
   <body>
@@ -12,6 +13,7 @@
         <div class="brand"><span class="brand-mark">SE</span><div><b>SE DESIGN ENGINE</b><small>MECHANICAL DESIGN WORKSPACE</small></div></div>
         <input id="project-name" aria-label="工程名称" value="未命名设计" />
         <div class="top-actions">
+          <button id="language" translate="no" class="btn quiet" title="Language / 语言">English</button>
           <button id="undo" class="icon-btn" title="撤销 Ctrl+Z">↶</button><button id="redo" class="icon-btn" title="重做 Ctrl+Y">↷</button>
           <button id="new-project" class="btn quiet">新建设计</button><button id="open-project" class="btn quiet">打开工程</button><button id="save-project" class="btn quiet">保存工程</button>
           <button id="import-blueprint" class="btn quiet">导入蓝图</button><button id="export-blueprint" class="btn primary">导出 .sbc</button>
@@ -21,25 +23,28 @@
       </header>
       <main class="workspace">
         <aside class="left panel">
-          <div class="panel-heading"><div><span class="eyebrow">DESIGN STRUCTURE</span><h2>装配体</h2></div><button id="add-component" class="small-icon" title="新建组件">＋</button></div>
+          <div class="panel-heading"><div><span class="eyebrow">DESIGN STRUCTURE</span><h2>装配体</h2></div><button id="add-grid" class="text-button" title="新建物理网格">＋ 物理网格</button><button id="add-component" class="text-button" title="新建组件">＋ 组件</button></div>
           <div id="tree" class="tree"></div>
-          <div class="section-heading"><span class="eyebrow">BLOCK LIBRARY</span><button id="add-grid" class="text-button">＋ 网格</button></div>
-          <label class="search"><span>⌕</span><input id="catalog-search" placeholder="搜索方块或输入 Subtype" /></label>
-          <details class="content-settings"><summary>本机 Content 目录</summary>
+          <details class="content-settings"><summary>本机 Content 目录 <span id="content-state" role="status"></span></summary>
             <label for="content-path">目录绝对路径</label>
             <input id="content-path" type="text" placeholder="D:/.../SpaceEngineers/Content" spellcheck="false" />
-            <button id="load-game-catalog" class="text-button">连接并读取</button>
+            <button id="load-game-catalog" class="text-button">连接并重新扫描</button>
+                    <div class="asset-note"><span class="status-dot"></span><div><b id="asset-library-title">本机资源</b><small id="asset-library-status">正在连接本机 Content 目录</small></div></div>
           </details>
-          <div id="catalog" class="catalog"></div>
-          <div class="asset-note"><span class="status-dot"></span><div><b id="asset-library-title">本机资源</b><small id="asset-library-status">正在连接本机 Content 目录</small></div></div>
         </aside>
         <section class="center">
           <div id="viewport-toolbar" class="view-toolbar">
-            <div class="view-group"><button data-view="iso" class="view-btn active">等轴测</button><button data-view="front" class="view-btn">前</button><button data-view="side" class="view-btn">右</button><button data-view="top" class="view-btn">上</button></div>
+            <div class="view-group"><button id="open-terminal" class="view-btn" title="搜索工程中的功能方块">终端 K</button><button id="open-paint" class="view-btn" title="P 涂装 · Shift+P 吸色">涂装 P</button><button id="clear-selection" class="view-btn" title="取消方块和网格选择 · Esc">取消选择</button></div>
             <div class="toolbar-divider"></div>
-            <button id="fit-view" class="view-btn">⌗ 适配</button>
-            <button id="toggle-projection" class="view-btn" aria-pressed="false" title="切换透视 / 平行投影">透视</button>
-            <button id="toggle-collision" class="view-btn collision-toggle" aria-pressed="false" title="显示近似包络：按方块尺寸估算，不代表游戏原始碰撞网格">近似包络</button>
+            <button id="export-view" class="view-btn" title="导出视窗 PNG · 保留可见的网格与坐标轴，不含操作界面" aria-label="导出视窗 PNG">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h4l2-3h6l2 3h4a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>
+            </button>
+            <button id="fit-view" class="view-btn" title="保持视角，缩放并居中显示所有可见网格，不改变工作原点">⌗ 适配视图</button>
+            <button id="display-button" class="view-btn" popovertarget="display-panel">显示 ▾</button><div id="display-panel" popover="auto" aria-label="显示设置"></div>
+            <button id="toggle-projection" class="projection-switch" role="switch" aria-label="平行投影" aria-checked="false"><span>透视</span><i></i><span>平行</span></button>
+            <button id="spin-drills" hidden class="view-btn" aria-pressed="false" title="仅预览钻头旋转，不改变蓝图">钻头旋转</button>
+            
+            
             <button id="cancel-placement" class="view-btn danger" hidden>× 取消放置</button>
             <div class="rotation-tools" role="group" aria-label="绕坐标轴旋转放置方块">
               <span class="rotation-label">旋转</span>
@@ -48,17 +53,26 @@
               <button id="rotate-z" class="view-btn axis-rotate" title="绕 Z 轴旋转；Insert / Delete"><b>Z</b><kbd>Ins/Del</kbd></button>
             </div>
             <div class="toolbar-spacer"></div>
-            <button id="copy-block" class="view-btn">⧉ 复制</button><button id="placement-face" class="view-btn" hidden>接触面</button><button id="rotate-block" class="view-btn">⟳ 旋转</button><button id="delete-block" class="view-btn danger">⌫ 删除</button>
+            <button class="view-btn" id="cycle-symmetry">M 对称面</button><button class="view-btn" id="toggle-symmetry">N 对称关</button>
+            <button class="view-btn" id="move-part">移动</button><button class="view-btn" id="turn-part">旋转</button><button id="copy-block" class="view-btn">⧉ 复制</button><button id="placement-face" class="view-btn" hidden>接触面</button><button id="rotate-block" class="view-btn">⟳ 旋转</button><button id="delete-block" class="view-btn danger">⌫ 删除</button>
             <span id="view-status" class="view-status">无选择 · 大型网格</span>
           </div>
           <canvas id="viewport"></canvas>
-          <div class="view-overlay top-left"><span class="live-dot"></span> LOCAL DESIGN SESSION</div>
+          <div id="view-cube"></div>
           <div id="placement-readout" class="view-overlay top-right placement-readout" aria-live="polite">就绪</div>
           <div class="view-overlay bottom-left placement-legend" aria-label="放置和 MountPoint 图例">
-            <span class="placement-help"><b>放置</b> 点高亮安装面连接；空白处仅放当前网格首块。<kbd>R</kbd> 旋转 90° <kbd>Shift+R</kbd> 换接触面</span>
+            <span class="placement-help"><b>放置</b> 点高亮安装面连接；空白处仅放当前网格首块。<kbd>R</kbd> 旋转 90° <kbd>Shift+R</kbd> 换接触面 <kbd>Alt + 滚轮</kbd> 换变体</span>
             <span class="mount-legend"><i class="legend-chip grid-chip"></i> 当前网格 <i class="legend-chip default-chip"></i> 默认安装面 <i class="legend-chip alternate-chip"></i> 其他 MountPoint <i class="legend-chip zero-direction-chip"></i> 转子 0° 方向</span>
           </div>
           <div id="toast" class="toast" role="status"></div>
+          <nav class="key-strip" aria-label="视窗快捷键">
+            <span id="mouse-help"></span><span>中键旋转 · Shift + 中键平移 · 双击中键适配</span>
+            <button id="focus-selection"><kbd>F</kbd>聚焦</button>
+            <button data-command="cycle-symmetry" title="循环格心与格缝，左键设置、右键清除"><svg viewBox="0 0 24 24"><path d="M12 2v20M8 6l-6 5v7h6zM16 6l6 5v7h-6z"/></svg><kbd>M</kbd>设置对称面</button>
+            <button data-command="toggle-symmetry" title="切换对称放置与删除"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="6"/><circle cx="15" cy="12" r="3"/></svg><kbd>N</kbd><span>对称关</span></button>
+            <button data-command="open-terminal" title="搜索功能方块与调整参数"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3m6 0h5"/></svg><kbd>K</kbd>终端</button>
+            <button data-command="clear-selection" title="退出放置或清除选择"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg><kbd>Esc</kbd>取消</button>
+          </nav>
           <section class="timeline panel">
             <div class="timeline-head"><div><span class="eyebrow">MOTION STUDY</span><h3>姿态与动画</h3></div><div class="timeline-controls"><button id="capture-pose" class="btn quiet">＋ 保存姿态</button><button id="capture-key" class="btn quiet">＋ 设为关键帧</button><button id="play-animation" class="btn primary">▶ 预览</button></div></div>
             <div class="timeline-track-wrap"><div class="frame-ruler"><span>0</span><span>30</span><span>60</span><span>90</span><span>120 帧</span></div><input id="frame-slider" type="range" min="0" max="120" value="0" /><div id="keyframes" class="keyframes"></div></div>
@@ -67,13 +81,32 @@
         </section>
         <aside class="right panel">
           <div class="panel-heading"><div><span class="eyebrow">PROPERTIES</span><h2 id="inspector-title">工程属性</h2></div><span class="panel-menu">•••</span></div>
-          <div id="inspector" class="inspector"></div>
-          <div class="joint-section"><div class="section-heading compact"><div><span class="eyebrow">KINEMATIC CHAIN</span><h3>机械关节 <span id="joint-count" class="count-badge">0</span></h3></div><button id="add-joint" class="text-button">＋ 添加</button></div><div id="joint-list" class="joint-list"></div></div>
-          <div class="integrity-note"><div class="note-icon">i</div><div><b>工程状态</b><p>运动为运动学预览。转子基座会自动生成转子头网格；转子头仅顶面可接方块。导出的 TopBlockId 与关节字段仍需在游戏中复核。</p><p id="mountpoint-status" class="collision-status">正在检查方块安装面…</p><p id="collision-status" class="collision-status">正在检查占位几何…</p><button id="show-validation" class="link-button">查看校验范围 →</button></div></div>
+          <div id="pack-warning" hidden style="font-size:12px;color:#ffc27b;padding:8px 0;line-height:1.6"></div><div id="inspector" class="inspector"></div>
+          <div class="joint-section"><div class="section-heading compact"><div><span class="eyebrow">KINEMATIC CHAIN</span><h3>机械关节 <span id="joint-count" class="count-badge">0</span></h3></div><button id="add-joint" class="text-button">＋ 连接</button></div><div id="joint-list" class="joint-list"></div></div>
+          <div class="integrity-note"><div class="note-icon">i</div><div><b>工程状态</b><p>运动为运动学预览。转子、铰链与车轮悬架按定义生成配套子网格。导出的 TopBlockId 与关节字段仍需在游戏中复核。</p><p id="mountpoint-status" class="collision-status">正在检查方块安装面…</p><p id="collision-status" class="collision-status">正在检查占位几何…</p><button id="show-validation" class="link-button">查看校验范围 →</button></div></div>
         </aside>
       </main>
-      <footer class="statusbar"><span><i class="status-dot"></i> 离线工作 · 不连接游戏</span><span id="selection-status">未选择方块</span><span>SEDE PROJECT · v0.1</span></footer>
+      <footer class="statusbar"><span><i class="status-dot"></i> 离线工作 · 不连接游戏</span><span id="selection-status">未选择方块</span><span id="pose-warning" role="alert" hidden style="color:#ffac87;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span><span>SEDE PROJECT · v0.2</span></footer>
     </div>
+    <dialog id="terminal" aria-labelledby="terminal-title">
+      <header><h2 id="terminal-title">控制面板</h2><span>功能方块终端</span><button class="btn quiet" id="term-close">关闭　Esc</button></header>
+      <div class="term-body">
+        <section class="term-side">
+          <div class="term-bar"><input id="term-search" type="search" placeholder="搜索名称、类型或网格…" aria-label="搜索工程方块" autocomplete="off"><button class="btn quiet" id="term-hidden" aria-pressed="false" title="包含已从终端隐藏的方块">显示隐藏项</button></div>
+          <div class="term-bar"><select id="term-kind" aria-label="终端分类"><option value="functional">终端方块</option><option value="mechanical">机械基座</option><option value="rotor">转子</option><option value="hinge">铰链</option><option value="piston">活塞</option><option value="wheel">悬架</option><option value="drives">已定义关节</option></select><select id="term-grid" aria-label="筛选网格"></select></div>
+          <small id="term-count"></small>
+          <div id="term-list"></div>
+        </section>
+        <section id="term-detail"></section>
+      </div>
+    </dialog>
+    <button hidden id="dlc-open" title="选择已拥有的 DLC">DLC</button>
+    <dialog id="dlc-dialog">
+      <h2>我的 DLC</h2><p>本体始终可用。只勾选你拥有的扩展包，未勾选的方块将从 G 菜单隐藏。已有设计不会被删除。</p>
+      <div class="dlc-actions"><button class="btn" id="dlc-none">仅本体</button><button class="btn" id="dlc-all">全选</button><span id="dlc-total"></span></div>
+      <div id="dlc-list"></div>
+      <div class="dlc-actions"><button class="btn" id="dlc-cancel">取消</button><button class="btn primary" id="dlc-apply">应用选择</button></div>
+    </dialog>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

@@ -1,0 +1,28 @@
+#section-panel{
+  position:absolute;top:calc(var(--toolbar-height,42px) + 52px);right:10px;z-index:5;width:min(248px,calc(100% - 20px));
+  background:#162126f5;color:#cadbe2;border:1px solid #50636b;border-radius:5px;padding:7px;
+  font-size:12px;box-shadow:0 4px 16px #0004
+}
+#section-panel>div{display:flex;align-items:center;gap:5px;margin-bottom:5px}
+#section-panel strong{color:#ffc47a}
+#section-panel span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#section-panel :is(select,button,input[type=number]){font:inherit;color:inherit;border:1px solid #445963;background:#243238;border-radius:3px;height:24px;padding:0 6px}
+#section-panel button{cursor:pointer}
+#section-panel button:hover{background:#37535e}
+#section-panel input[type=range],#section-panel select:last-child{flex:1;min-width:0;accent-color:#cf9c59}
+#section-panel input[type=number]{width:58px}
+#section-panel small{color:#a3bac5;font-size:11px}
+
+#section-panel.folded :is(div:not(:first-child),small,[data-ref]){display:none}
+#section-panel.folded>div{margin:0}
+#app .center:has(#section-panel:not([hidden])) #toast{top:calc(var(--toolbar-height,42px) + 178px);pointer-events:none}
+#section-panel{max-height:calc(100% - 110px);overflow:auto}
+#section-panel .section-colors{justify-content:space-between}
+#section-panel label{display:flex;align-items:center;gap:2px}
+#section-panel input[type=color]{width:28px;height:24px;border:0;background:none;padding:0;cursor:pointer}
+#section-panel [data-channel][aria-pressed=true]{background:#385662;border-color:#8ac7d5;color:white}
+#section-panel>.section-slots{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-height:85px;overflow:auto;padding:2px}
+#section-panel .section-slots button{height:18px;padding:0;border:1px solid #ffffff33}
+#section-panel .section-slots :is(button:hover,[aria-pressed=true]){outline:1px solid white;outline-offset:1px}
+#section-panel.folded>.section-slots{display:none}
+#app .center:has(#section-panel:not([hidden],.folded)) #toast{top:calc(var(--toolbar-height,42px) + 280px)}

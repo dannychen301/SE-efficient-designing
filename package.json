@@ -1,23 +1,33 @@
 {
   "name": "se-design-engine",
-  "version": "0.1.0-alpha.1",
+  "version": "0.2.0",
+  "private": true,
   "type": "module",
   "scripts": {
+    "portable": "npm run build && node scripts/portable/package.mjs",
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
+    "test:symmetry-local": "node scripts/mouse-multi.mjs",
+    "test:parts": "node scripts/assembly-test.mjs && node scripts/parts-test.mjs && node scripts/transform-test.mjs && node scripts/symmetry-regression.mjs && node scripts/test-input.mjs && node scripts/test-mouse-selection.mjs && node scripts/transform-browser-test.mjs && node scripts/test-dock.mjs && node scripts/mouse-symmetry.mjs && node scripts/run-mcp-test.mjs --assembly",
+    "test:pose": "node --experimental-strip-types scripts/pose-regression.mjs && node --experimental-strip-types scripts/smoke-rotor-roundtrip.mjs",
+    "test:collision": "node --experimental-strip-types scripts/collision-regression.mjs",
     "test:placement": "node --experimental-strip-types scripts/placement-hit-regression.mjs && node scripts/placement-mount-face-regression.mjs && node scripts/vanilla-stator-placement-regression.mjs",
     "test:native-assets": "node --experimental-strip-types scripts/native-assets-regression.mjs",
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {
+    "@dimforge/rapier3d-compat": "0.12.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "tex-decoder": "^2.0.0",
-    "three": "^0.180.0"
+    "three": "^0.180.0",
+    "ws": "^8.23.3",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
     "@types/three": "^0.180.0",
     "@xmldom/xmldom": "^0.9.12",
+    "esbuild": "0.28.2",
     "typescript": "^5.9.3",
     "vite": "^7.1.12"
-  },
-  "license": "MIT"
+  }
 }

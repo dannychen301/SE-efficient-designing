@@ -1,3 +1,4 @@
+import { DIRECTIONS } from '../src/core/document.ts'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -16,7 +17,7 @@ const geometryFile = ts.createSourceFile(geometryPath, geometrySource, ts.Script
 // Compile the production geometry helpers verbatim. This keeps this regression
 // tied to the same resolver used by hover preview and click-to-place.
 const required = new Set([
-  'DIRECTIONS', 'MOUNT_FACE_LABEL', 'cross', 'dot', 'faceForDirection', 'spinDirection', 'jointPivot',
+  'MOUNT_FACE_LABEL', 'cross', 'dot', 'faceForDirection', 'spinDirection', 'jointPivot',
   'blockExtents', 'vectorForBlockFace', 'faceLabelForGridNormal', 'mountFacesFor', 'mountFaceFacing',
   'fullMountPoint', 'mountPointsFor', 'defaultMountFace', 'oppositeMountFace', 'orientationsForMountFace',
   'mountPointCorners', 'mountAreasOverlap', 'mountAreaOverlapScore', 'blockCells', 'gridFaceContactNormals', 'transformPlacementDirection',
@@ -40,7 +41,9 @@ for (const name of required) {
 const compiled = ts.transpileModule(snippets.join('\n'), {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
 }).outputText
-const context = vm.createContext({ console })
+const context = vm.createContext({ console, DIRECTIONS })
+// The extracted functions read the production lookup, including after fixture changes.
+Object.defineProperty(context,'mountIndex',{get:()=>new Map(context.catalog.map(b=>[b.type+'/'+b.subtype,b]))})
 vm.runInContext(compiled, context, { filename: sourcePath })
 const visualFrameDeclaration = geometryFile.statements.find((statement) => ts.isFunctionDeclaration(statement) && statement.name?.text === 'mountPointPlaneFrame')
 assert.ok(visualFrameDeclaration, 'viewport mount patch frame helper exists')

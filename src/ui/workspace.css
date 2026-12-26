@@ -1,0 +1,107 @@
+:root {
+  --ui-label: #aec1c8;
+  --ui-focus: #8fe5ed;
+  --ui-selected: #233e48;
+  --ui-line: #42565e;
+  --ui-action: #f1b272;
+  --ui-radius: 3px;
+  --ui-small: 11px;
+  --ui-body: 12px;
+}
+#app .topbar { height: 50px; gap: 14px; padding-inline: 12px }
+.topbar .brand { min-width: 194px }
+.topbar .brand small, .panel .eyebrow, .timeline .eyebrow { display: none }
+#app .panel-heading { margin-bottom: 8px }
+#app .panel-heading h2 { margin: 0; font-size: 14px }
+#app .panel { padding: 12px 9px }
+#app .btn.primary { background: var(--ui-action); color: #201912; border-color: transparent }
+#app .btn.primary:hover { background: #ffcb91 }
+#app .center:not(.bottomDockClosed) { --b: min(var(--bottomDock,clamp(112px,14vh,160px)),42vh) }
+.center:not(:has(.view-toolbar.placing)) .placement-legend.view-overlay.bottom-left { display: none }
+#app .center { container-type: inline-size }
+#app .view-toolbar { padding-inline: 6px; gap: 3px }
+#app .view-btn { font-size: var(--ui-small); padding-inline: 6px }
+#app .view-status { min-width: 0; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis }
+@container (max-width: 940px) {
+  /* The key strip invokes the same commands. */
+  #app .view-toolbar :is(#cycle-symmetry,#toggle-symmetry,#clear-selection) { display: none }
+  #app .view-toolbar .axis-rotate kbd { display: none }
+}
+@container (max-width: 875px) {
+  #app .key-strip { padding-inline: 4px; gap: 2px }
+  #app .key-strip button { padding-inline: 4px; font-size: 11px }
+  #app .key-strip svg { display: none }
+}
+#app .field > span, #app .field-label, #app .joint-endpoints, #app .tree-meta,
+#app .empty-inspector, #app .empty-joints, #app .integrity-note p {
+  color: var(--ui-label); font-size: var(--ui-small)
+}
+#app .field :is(input,select,textarea), #app .tree-row, #app .joint-card-head {
+  font-size: var(--ui-body); font-variant-numeric: tabular-nums
+}
+#app .tree-row.selected { background: var(--ui-selected); box-shadow: inset 3px 0 var(--ui-focus); color: #effcff }
+#app .tree-row:hover { background-color: #304951 }
+#app .statusbar { color: var(--ui-label); font-size: 10px }
+#app :is(button,input,summary,select,textarea):focus-visible, #build-menu :focus-visible {
+  outline: 2px solid var(--ui-focus); outline-offset: -2px
+}
+@media (max-width: 1210px) {
+  #app .brand { min-width: 36px }
+  #app .brand div { display: none }
+  #app #project-name { min-width: 64px; flex: 1 }
+}
+#app .left > .panel-heading { gap: 6px }
+#tree-filter {
+  flex: 1; min-width: 40px; height: 27px; font-size: var(--ui-small);
+  background: #101719; border: 1px solid var(--ui-line); border-radius: var(--ui-radius);
+  padding-inline: 7px; color: var(--text)
+}
+#tree-filter::placeholder { color: var(--ui-label) }
+#tree-filter + output { color: var(--ui-action); font-size: var(--ui-small) }
+#tree-filter + output:empty, #tree [hidden] { display: none }
+#tree .tree-match .assembly-name { color: var(--ui-focus) }
+#app .tree .view-btn { padding-inline: 4px; font-size: 10px }
+
+#app #focus-layout { margin-left: auto }
+#focus-layout[aria-pressed=true] { color: var(--ui-focus); border-color: var(--ui-focus) }
+#app #focus-layout + button { margin-left: -9px }
+#app .top-actions { margin-left: 0 }
+#app .topbar button { white-space: nowrap }
+#app #project-name { min-width: 56px; flex: 1 }
+#app .grip .fold:focus-visible { outline-offset: 0 }
+@media (max-width: 1300px) {
+  #app .topbar { gap: 10px }
+  #app .topbar .brand { min-width: 36px }
+  #app .topbar .brand div { display:none }
+}
+#app .view-toolbar { height: auto; min-height: 42px; flex-wrap: wrap; padding-block: 4px; max-height: 104px; overflow-y: auto }
+#app .view-toolbar.placing .rotation-tools { order: 1 }
+#app .view-toolbar.placing :is(#placement-face,#rotate-block,#delete-block,#copy-block) { order: 2 }
+#app #view-cube { top: calc(var(--toolbar-height,42px) + 8px) }
+#app #placement-readout { top: calc(var(--toolbar-height,42px) + 12px); max-width: calc(100% - 152px) }
+#app #toast { top: calc(var(--toolbar-height,42px) + 57px); max-width: min(360px, 100% - 152px) }
+#app .left.treeDockClosed:not(.library-closed) :is(#tree-filter,#tree-filter + output) { display:none }
+#app .work-frame .view-btn { padding-inline: 4px; font-size: 10px }
+#app .center:not(.bottomDockClosed):has(.pose-chip) {
+  --b: min(var(--bottomDock,160px),42vh)
+}
+#app .timeline .pose-list { padding-block: 0 }
+#build-menu { color-scheme: dark; padding: 14px; border-radius: 4px; border-color: #536d7b }
+#build-menu::backdrop { background: #060e14a3 }
+#build-menu header :is(input,select) {
+  height: 32px; background: #0f1b22; color: #effaff; border: 1px solid #647f8d;
+  border-radius: var(--ui-radius); padding-inline: 9px; font-size: 13px
+}
+#build-menu header input::placeholder { color: var(--ui-label) }
+#build-menu aside button { display:flex; align-items:center; gap: 6px; padding-inline: 9px; flex-shrink: 0 }
+#build-menu aside small { margin-left:auto; font: 11px var(--mono); color: #c5d8e1 }
+#build-menu .build-items { grid-template-columns: repeat(auto-fill,minmax(98px,1fr)); grid-auto-rows: 96px }
+#build-menu .build-items > button { padding: 4px; display: flex; flex-direction: column; justify-content: center; align-items:center; gap: 3px }
+#build-menu .build-items > button > span:first-of-type {
+  white-space: normal; overflow-wrap: anywhere; line-height: 15px;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2
+}
+#build-menu .build-items > button > img { margin: 0; flex-shrink: 0 }
+#build-menu .build-empty { grid-column: 1/-1; display:flex; align-items: center; gap:12px; padding:12px }
+#build-menu .build-detail { overflow-wrap: anywhere; font-size: 12px }
+#build-menu footer { line-height: 1.5 }

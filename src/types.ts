@@ -1,6 +1,6 @@
 export type Vec3 = [number, number, number]
 export type GridSize = 'Large' | 'Small'
-export type JointKind = 'rotor' | 'hinge' | 'piston'
+export type JointKind = 'wheel' | 'rotor' | 'hinge' | 'piston'
 export type MountFace = 'Forward' | 'Backward' | 'Left' | 'Right' | 'Up' | 'Down'
 export type MountPoint = {
   face: MountFace
@@ -13,6 +13,11 @@ export type MountPoint = {
 }
 
 export type Block = {
+  link?:string
+  settings?:Record<string,string>
+  enabled?: boolean
+  showInTerminal?: boolean
+  showOnHUD?: boolean
   id: string
   type: string
   subtype: string
@@ -21,7 +26,7 @@ export type Block = {
   up: string
   name: string
   nativeXml?: string
-  /** Space Engineers ColorMaskHSV modifier values (H, S-1, V-1). */
+  /** Space Engineers ColorMaskHSV modifier values (H, S-0.8, V-0.45). */
   color?: Vec3
   /** UI/display colour chosen by the designer; converted to ColorMaskHSV on export. */
   colorHex?: string
@@ -32,8 +37,8 @@ export type Block = {
 
 export function colorMaskToHex(mask: Vec3): string {
   const hue = ((mask[0] % 1) + 1) % 1
-  const saturation = Math.max(0, Math.min(1, mask[1] + 1))
-  const value = Math.max(0, Math.min(1, mask[2] + 1))
+  const saturation = Math.max(0, Math.min(1, mask[1] + 0.8))
+  const value = Math.max(0, Math.min(1, mask[2] + 0.45))
   const h = hue * 6, c = value * saturation, x = c * (1 - Math.abs(h % 2 - 1)), m = value - c
   const rgb = h < 1 ? [c,x,0] : h < 2 ? [x,c,0] : h < 3 ? [0,c,x] : h < 4 ? [0,x,c] : h < 5 ? [x,0,c] : [c,0,x]
   return `#${rgb.map((v) => Math.round((v + m) * 255).toString(16).padStart(2, '0')).join('')}`
@@ -52,10 +57,14 @@ export function hexToColorMask(hex: string): Vec3 {
     hue = (hue / 6 + 1) % 1
   }
   const saturation = max === 0 ? 0 : delta / max
-  return [hue, saturation - 1, max - 1]
+  return [hue, saturation - 0.8, max - 0.45]
 }
 
 export type Grid = {
+  groupEdits?:Array<{name:string,ids:string[]}>
+  isStatic?:boolean
+  symmetry?: Partial<Record<'X'|'Y'|'Z',number>>
+  viewAnchor?: Vec3
   id: string
   entityId: string
   name: string
@@ -66,11 +75,20 @@ export type Grid = {
   nativeXml?: string
 }
 
+export type PartDefinition = {
+  id:string
+  revision:number
+  slots:Array<{key:string;type:string;subtype:string;center:Vec3;forward:string;up:string}>
+}
 export type Component = {
+  definitionId?:string
   id: string
   name: string
   parentId: string | null
+  /** Tree shortcuts only. Membership is independent of physical grids. */
   gridIds: string[]
+  blockIds?: string[]
+  frame?: {gridId:string;origin:Vec3;forward:string;up:string}
 }
 
 export type Joint = {
@@ -89,12 +107,18 @@ export type Joint = {
   referenceAngle: number
   displacement: number
   referenceDisplacement: number
+  preserveLimits?: boolean
+  drive?: boolean
+  travel?: boolean
+  autoPart?: boolean
   fixed?: boolean
 }
 
-export type Pose = { name: string; frame: number; joints: Record<string, number> }
+export type Pose = { offsets?: Record<string, number>; name: string; frame: number; joints: Record<string, number> }
 
 export type Project = {
+  definitions?:PartDefinition[]
+  workFrame?: { gridId: string; origin?: Vec3; rotation: [number,number,number,number] }
   schemaVersion: 1
   name: string
   grids: Grid[]
@@ -105,7 +129,7 @@ export type Project = {
   sourceName?: string
 }
 
-export type CatalogItem = { label: string; type: string; subtype: string; size: GridSize; dimensions?: Vec3; mountFaces?: MountFace[]; mountPoints?: MountPoint[]; modelPath?: string; modelOffset?: Vec3; sideModels?: string[] }
+export type CatalogItem = { spec?:ReturnType<typeof import('./flight.ts').readSpecs>; mirroring?: Partial<Record<'X'|'Y'|'Z'|'Block',string>>; label: string; type: string; subtype: string; size: GridSize; dimensions?: Vec3; mountFaces?: MountFace[]; mountPoints?: MountPoint[]; modelPath?: string; modelOffset?: Vec3; patterns?:number[][]; sideModels?: string[]; topology?:string; collision?:import('./collision.ts').Part[]; icon?:string; dlcs?:string[]; pair?:string; rotorPart?:string; travelRange?:[number,number]; smallTravelRange?:[number,number]; heightRange?:[number,number]; motorAnchor?:Vec3; drillParts?:Array<{path:string;matrix:number[]}> }
 
 const statorMountPoints: MountPoint[] = [
   { face: 'Down', start: [0.2, 0.2], end: [0.8, 0.8], enabled: true, isDefault: true, propertiesMask:0, exclusionMask:0 },
@@ -131,16 +155,17 @@ export const STARTER_CATALOG: CatalogItem[] = [
   { label: '转子顶部件（小型）', type: 'MotorRotor', subtype: 'SmallRotor', size: 'Small', dimensions: [1,1,1], mountFaces: ['Up'], mountPoints: [{ face: 'Up', start: [0,0], end: [1,1], enabled: true, isDefault: true, propertiesMask:0, exclusionMask:0 }] },
 ]
 
-export const newProject = (): Project => {
+export const newProject = (size:GridSize='Large'): Project => {
   const gridId = crypto.randomUUID()
   return {
     schemaVersion: 1,
     name: '未命名设计',
     grids: [{
-      id: gridId, entityId: String(Date.now()), name: '主网格', size: 'Large',
+      id: gridId, entityId: String(Date.now()), name: '主网格', size,
       position: [0, 0, 0], quaternion: [0, 0, 0, 1], blocks: [],
     }],
     components: [{ id: crypto.randomUUID(), name: '主装配体', parentId: null, gridIds: [gridId] }],
     joints: [], poses: [],
   }
 }
+

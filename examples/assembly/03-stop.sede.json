@@ -1,0 +1,683 @@
+{
+  "schemaVersion": 1,
+  "name": "同步冲突练习",
+  "grids": [
+    {
+      "id": "e5917622-f637-4e3a-bc31-804b0f4a3679",
+      "entityId": "1797709639301",
+      "name": "主网格",
+      "size": "Small",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "blocks": [
+        {
+          "id": "1000000000000000",
+          "type": "CubeBlock",
+          "subtype": "SmallBlockArmorBlock",
+          "name": "轻型装甲块",
+          "dimensions": [
+            1,
+            1,
+            1
+          ],
+          "min": [
+            0,
+            0,
+            0
+          ],
+          "forward": "Forward",
+          "up": "Up",
+          "color": [
+            0,
+            -0.8,
+            0
+          ]
+        },
+        {
+          "id": "1000000000000001",
+          "type": "CubeBlock",
+          "subtype": "SmallBlockArmorBlock",
+          "name": "轻型装甲块",
+          "dimensions": [
+            1,
+            1,
+            1
+          ],
+          "min": [
+            1,
+            0,
+            0
+          ],
+          "forward": "Forward",
+          "up": "Up",
+          "color": [
+            0,
+            -0.8,
+            0
+          ]
+        },
+        {
+          "id": "1000000000000002",
+          "type": "CubeBlock",
+          "subtype": "SmallBlockArmorBlock",
+          "name": "轻型装甲块",
+          "dimensions": [
+            1,
+            1,
+            1
+          ],
+          "min": [
+            2,
+            0,
+            0
+          ],
+          "forward": "Forward",
+          "up": "Up",
+          "color": [
+            0,
+            -0.8,
+            0
+          ]
+        },
+        {
+          "id": "1000000000000003",
+          "type": "CubeBlock",
+          "subtype": "SmallBlockArmorBlock",
+          "name": "轻型装甲块",
+          "dimensions": [
+            1,
+            1,
+            1
+          ],
+          "min": [
+            3,
+            0,
+            0
+          ],
+          "forward": "Forward",
+          "up": "Up",
+          "color": [
+            0,
+            -0.8,
+            0
+          ]
+        },
+        {
+          "id": "1000000000000004",
+          "type": "CubeBlock",
+          "subtype": "SmallBlockArmorBlock",
+          "name": "轻型装甲块",
+          "dimensions": [
+            1,
+            1,
+            1
+          ],
+          "min": [
+            4,
+            0,
+            0
+          ],
+          "forward": "Forward",
+          "up": "Up",
+          "color": [
+            0,
+            -0.8,
+            0
+          ]
+        },
+        {
+          "id": "1000000000000005",
+          "type": "CubeBlock",
+          "subtype": "SmallBlockArmorBlock",
+          "name": "轻型装甲块",
+          "dimensions": [
+            1,
+            1,
+            1
+          ],
+          "min": [
+            5,
+            0,
+            0
+          ],
+          "forward": "Forward",
+          "up": "Up",
+          "color": [
+            0,
+            -0.8,
+            0
+          ]
+        },
+        {
+          "id": "1000000000000006",
+          "type": "CubeBlock",
+          "subtype": "SmallBlockArmorBlock",
+          "name": "轻型装甲块",
+          "dimensions": [
+            1,
+            1,
+            1
+          ],
+          "min": [
+            6,
+            0,
+            0
+          ],
+          "forward": "Forward",
+          "up": "Up",
+          "color": [
+            0,
+            -0.8,
+            0
+          ]
+        },
+        {
+          "id": "1000000000000007",
+          "type": "CubeBlock",
+          "subtype": "SmallBlockArmorBlock",
+          "name": "轻型装甲块",
+          "dimensions": [
+            1,
+            1,
+            1
+          ],
+          "min": [
+            7,
+            0,
+            0
+          ],
+          "forward": "Forward",
+          "up": "Up",
+          "color": [
+            0,
+            -0.8,
+            0
+          ]
+        },
+        {
+          "id": "1000000000000008",
+          "type": "CubeBlock",
+          "subtype": "SmallBlockArmorBlock",
+          "name": "轻型装甲块",
+          "dimensions": [
+            1,
+            1,
+            1
+          ],
+          "min": [
+            8,
+            0,
+            0
+          ],
+          "forward": "Forward",
+          "up": "Up",
+          "color": [
+            0,
+            -0.8,
+            0
+          ]
+        },
+        {
+          "id": "1000000000000009",
+          "type": "CubeBlock",
+          "subtype": "SmallBlockArmorBlock",
+          "name": "轻型装甲块",
+          "dimensions": [
+            1,
+            1,
+            1
+          ],
+          "min": [
+            9,
+            0,
+            0
+          ],
+          "forward": "Forward",
+          "up": "Up",
+          "color": [
+            0,
+            -0.8,
+            0
+          ]
+        },
+        {
+          "id": "1000000000000010",
+          "type": "CubeBlock",
+          "subtype": "SmallBlockArmorBlock",
+          "name": "轻型装甲块",
+          "dimensions": [
+            1,
+            1,
+            1
+          ],
+          "min": [
+            10,
+            0,
+            0
+          ],
+          "forward": "Forward",
+          "up": "Up",
+          "color": [
+            0,
+            -0.8,
+            0
+          ]
+        },
+        {
+          "id": "1000000000000011",
+          "type": "CubeBlock",
+          "subtype": "SmallBlockArmorBlock",
+          "name": "轻型装甲块",
+          "dimensions": [
+            1,
+            1,
+            1
+          ],
+          "min": [
+            10,
+            1,
+            0
+          ],
+          "forward": "Forward",
+          "up": "Up",
+          "color": [
+            0,
+            -0.8,
+            0
+          ]
+        },
+        {
+          "id": "1000000000000012",
+          "type": "CubeBlock",
+          "subtype": "SmallBlockArmorBlock",
+          "name": "轻型装甲块",
+          "dimensions": [
+            1,
+            1,
+            1
+          ],
+          "min": [
+            10,
+            2,
+            0
+          ],
+          "forward": "Forward",
+          "up": "Up",
+          "color": [
+            0,
+            -0.8,
+            0
+          ]
+        },
+        {
+          "id": "1000000000000013",
+          "type": "CubeBlock",
+          "subtype": "SmallBlockArmorBlock",
+          "name": "轻型装甲块",
+          "dimensions": [
+            1,
+            1,
+            1
+          ],
+          "min": [
+            0,
+            1,
+            0
+          ],
+          "forward": "Forward",
+          "up": "Up",
+          "color": [
+            0.57,
+            0.1,
+            0.1
+          ],
+          "link": "00fb25ef-c4e2-45cc-ac0e-6fc30440896f"
+        },
+        {
+          "id": "1000000000000014",
+          "type": "CubeBlock",
+          "subtype": "SmallBlockArmorBlock",
+          "name": "轻型装甲块",
+          "dimensions": [
+            1,
+            1,
+            1
+          ],
+          "min": [
+            0,
+            2,
+            0
+          ],
+          "forward": "Forward",
+          "up": "Up",
+          "color": [
+            0.57,
+            0.1,
+            0.1
+          ],
+          "link": "cff8a515-87e9-4696-906e-b1de1d8711b0"
+        },
+        {
+          "id": "1797709639301528926",
+          "type": "CubeBlock",
+          "subtype": "SmallBlockArmorBlock",
+          "name": "轻型装甲块",
+          "dimensions": [
+            1,
+            1,
+            1
+          ],
+          "min": [
+            3,
+            1,
+            0
+          ],
+          "forward": "Forward",
+          "up": "Up",
+          "color": [
+            0.57,
+            0.1,
+            0.1
+          ],
+          "link": "00fb25ef-c4e2-45cc-ac0e-6fc30440896f"
+        },
+        {
+          "id": "1797709639301528927",
+          "type": "CubeBlock",
+          "subtype": "SmallBlockArmorBlock",
+          "name": "轻型装甲块",
+          "dimensions": [
+            1,
+            1,
+            1
+          ],
+          "min": [
+            3,
+            2,
+            0
+          ],
+          "forward": "Forward",
+          "up": "Up",
+          "color": [
+            0.57,
+            0.1,
+            0.1
+          ],
+          "link": "cff8a515-87e9-4696-906e-b1de1d8711b0"
+        },
+        {
+          "id": "1797709639302441990",
+          "type": "CubeBlock",
+          "subtype": "SmallBlockArmorBlock",
+          "name": "轻型装甲块",
+          "dimensions": [
+            1,
+            1,
+            1
+          ],
+          "min": [
+            6,
+            1,
+            0
+          ],
+          "forward": "Forward",
+          "up": "Up",
+          "color": [
+            0.57,
+            0.1,
+            0.1
+          ],
+          "link": "00fb25ef-c4e2-45cc-ac0e-6fc30440896f"
+        },
+        {
+          "id": "1797709639302441991",
+          "type": "CubeBlock",
+          "subtype": "SmallBlockArmorBlock",
+          "name": "轻型装甲块",
+          "dimensions": [
+            1,
+            1,
+            1
+          ],
+          "min": [
+            6,
+            2,
+            0
+          ],
+          "forward": "Forward",
+          "up": "Up",
+          "color": [
+            0.57,
+            0.1,
+            0.1
+          ],
+          "link": "cff8a515-87e9-4696-906e-b1de1d8711b0"
+        },
+        {
+          "id": "1797709639302728493",
+          "type": "CubeBlock",
+          "subtype": "SmallBlockArmorBlock",
+          "name": "轻型装甲块",
+          "dimensions": [
+            1,
+            1,
+            1
+          ],
+          "min": [
+            9,
+            1,
+            0
+          ],
+          "forward": "Forward",
+          "up": "Up",
+          "color": [
+            0.57,
+            0.1,
+            0.1
+          ],
+          "link": "00fb25ef-c4e2-45cc-ac0e-6fc30440896f"
+        },
+        {
+          "id": "1797709639302728494",
+          "type": "CubeBlock",
+          "subtype": "SmallBlockArmorBlock",
+          "name": "轻型装甲块",
+          "dimensions": [
+            1,
+            1,
+            1
+          ],
+          "min": [
+            9,
+            2,
+            0
+          ],
+          "forward": "Forward",
+          "up": "Up",
+          "color": [
+            0.57,
+            0.1,
+            0.1
+          ],
+          "link": "cff8a515-87e9-4696-906e-b1de1d8711b0"
+        },
+        {
+          "id": "1000000000000021",
+          "type": "CubeBlock",
+          "subtype": "SmallBlockArmorBlock",
+          "name": "轻型装甲块",
+          "dimensions": [
+            1,
+            1,
+            1
+          ],
+          "min": [
+            1,
+            2,
+            0
+          ],
+          "forward": "Forward",
+          "up": "Up",
+          "color": [
+            0.57,
+            0.1,
+            0.1
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "5b26f3eb-03d7-4276-ae7a-a2e0b283f5ca",
+      "name": "主装配体",
+      "parentId": null,
+      "gridIds": [
+        "e5917622-f637-4e3a-bc31-804b0f4a3679"
+      ],
+      "blockIds": [
+        "1000000000000000",
+        "1000000000000001",
+        "1000000000000002",
+        "1000000000000003",
+        "1000000000000004",
+        "1000000000000005",
+        "1000000000000006",
+        "1000000000000007",
+        "1000000000000008",
+        "1000000000000009",
+        "1000000000000010",
+        "1000000000000011",
+        "1000000000000012"
+      ]
+    },
+    {
+      "id": "47306cd1-3a63-4cb8-b4b6-2cd9806c87a3",
+      "parentId": "5b26f3eb-03d7-4276-ae7a-a2e0b283f5ca",
+      "gridIds": [],
+      "blockIds": [
+        "1000000000000013",
+        "1000000000000014",
+        "1000000000000021"
+      ],
+      "name": "模块 A",
+      "frame": {
+        "gridId": "e5917622-f637-4e3a-bc31-804b0f4a3679",
+        "origin": [
+          0,
+          1,
+          0
+        ],
+        "forward": "Forward",
+        "up": "Up"
+      },
+      "definitionId": "ae32c96c-6e4a-4d87-9f9a-aca554849829"
+    },
+    {
+      "id": "df4b26c1-2339-4156-830c-b7acf9ebb3e1",
+      "parentId": "5b26f3eb-03d7-4276-ae7a-a2e0b283f5ca",
+      "gridIds": [],
+      "blockIds": [
+        "1797709639301528926",
+        "1797709639301528927"
+      ],
+      "name": "模块 A · 2",
+      "frame": {
+        "gridId": "e5917622-f637-4e3a-bc31-804b0f4a3679",
+        "origin": [
+          3,
+          1,
+          0
+        ],
+        "forward": "Forward",
+        "up": "Up"
+      },
+      "definitionId": "ae32c96c-6e4a-4d87-9f9a-aca554849829"
+    },
+    {
+      "id": "b81c9997-7205-461b-852b-cf82fd76a1ca",
+      "parentId": "5b26f3eb-03d7-4276-ae7a-a2e0b283f5ca",
+      "gridIds": [],
+      "blockIds": [
+        "1797709639302441990",
+        "1797709639302441991"
+      ],
+      "name": "模块 A · 3",
+      "frame": {
+        "gridId": "e5917622-f637-4e3a-bc31-804b0f4a3679",
+        "origin": [
+          6,
+          1,
+          0
+        ],
+        "forward": "Forward",
+        "up": "Up"
+      },
+      "definitionId": "ae32c96c-6e4a-4d87-9f9a-aca554849829"
+    },
+    {
+      "id": "3559fc50-cd66-41f6-8984-9abfe1bce07a",
+      "parentId": "5b26f3eb-03d7-4276-ae7a-a2e0b283f5ca",
+      "gridIds": [],
+      "blockIds": [
+        "1797709639302728493",
+        "1797709639302728494"
+      ],
+      "name": "模块 A · 4",
+      "frame": {
+        "gridId": "e5917622-f637-4e3a-bc31-804b0f4a3679",
+        "origin": [
+          9,
+          1,
+          0
+        ],
+        "forward": "Forward",
+        "up": "Up"
+      },
+      "definitionId": "ae32c96c-6e4a-4d87-9f9a-aca554849829"
+    }
+  ],
+  "joints": [],
+  "poses": [],
+  "definitions": [
+    {
+      "id": "ae32c96c-6e4a-4d87-9f9a-aca554849829",
+      "revision": 1,
+      "slots": [
+        {
+          "key": "00fb25ef-c4e2-45cc-ac0e-6fc30440896f",
+          "type": "CubeBlock",
+          "subtype": "SmallBlockArmorBlock",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "forward": "Forward",
+          "up": "Up"
+        },
+        {
+          "key": "cff8a515-87e9-4696-906e-b1de1d8711b0",
+          "type": "CubeBlock",
+          "subtype": "SmallBlockArmorBlock",
+          "center": [
+            0,
+            1,
+            0
+          ],
+          "forward": "Forward",
+          "up": "Up"
+        }
+      ]
+    }
+  ]
+}

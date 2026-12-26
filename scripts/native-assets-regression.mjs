@@ -4,8 +4,7 @@ import { nativeCubeSideDirections, normalizeNativeMwmPath, parseNativeMwm } from
 import { parseBptcDds } from '../src/native-dds.ts'
 import { decodeBC7 } from 'tex-decoder/build/esm/bc7.js'
 
-const content = process.env.SE_CONTENT_ROOT
-if (!content) { console.log('SKIP: set SE_CONTENT_ROOT to your local Content directory.'); process.exit(0) }
+const content = 'D:/SteamLibrary/steamapps/common/SpaceEngineers/Content'
 const readBuffer = async (relative) => {
   const bytes = await readFile(`${content}/${relative}`)
   return bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset + bytes.byteLength)

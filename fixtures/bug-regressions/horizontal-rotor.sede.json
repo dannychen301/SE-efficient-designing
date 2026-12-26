@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "name": "横置转子回归模型",
+  "grids": [
+    {
+      "id": "horizontal-rotor-base",
+      "entityId": "910001",
+      "name": "主网格",
+      "size": "Large",
+      "position": [0, 0, 0],
+      "quaternion": [0, 0, 0, 1],
+      "blocks": [
+        {
+          "id": "support-block",
+          "type": "CubeBlock",
+          "subtype": "LargeBlockArmorBlock",
+          "min": [0, 0, 0],
+          "forward": "Forward",
+          "up": "Up",
+          "name": "支撑方块",
+          "dimensions": [1, 1, 1]
+        },
+        {
+          "id": "horizontal-stator",
+          "type": "MotorStator",
+          "subtype": "LargeStator",
+          "min": [1, 0, 0],
+          "forward": "Forward",
+          "up": "Right",
+          "name": "横置转子基座",
+          "dimensions": [1, 2, 1]
+        }
+      ]
+    },
+    {
+      "id": "horizontal-rotor-head-grid",
+      "entityId": "910002",
+      "name": "横置转子头子网格",
+      "size": "Large",
+      "position": [2.9708642244, 0, 0],
+      "quaternion": [0, 0, 0, 1],
+      "blocks": [
+        {
+          "id": "horizontal-rotor-head",
+          "type": "MotorRotor",
+          "subtype": "LargeRotor",
+          "min": [0, 0, 0],
+          "forward": "Forward",
+          "up": "Right",
+          "name": "转子头",
+          "dimensions": [1, 1, 1]
+        },
+        {
+          "id": "horizontal-head-mounted-block",
+          "type": "CubeBlock",
+          "subtype": "LargeBlockArmorBlock",
+          "min": [1, 0, 0],
+          "forward": "Forward",
+          "up": "Right",
+          "name": "随转子头运动的方块",
+          "dimensions": [1, 1, 1]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "horizontal-rotor-assembly",
+      "name": "横置转子装配体",
+      "parentId": null,
+      "gridIds": ["horizontal-rotor-base", "horizontal-rotor-head-grid"]
+    }
+  ],
+  "joints": [
+    {
+      "id": "horizontal-rotor-joint",
+      "name": "横置转子关节",
+      "kind": "rotor",
+      "baseGridId": "horizontal-rotor-base",
+      "topGridId": "horizontal-rotor-head-grid",
+      "baseBlockId": "horizontal-stator",
+      "topBlockId": "horizontal-rotor-head",
+      "axis": [1, 0, 0],
+      "pivot": [4.1708642244, 1.25, 1.25],
+      "min": -180,
+      "max": 180,
+      "angle": 0,
+      "referenceAngle": 0,
+      "displacement": 0.05,
+      "referenceDisplacement": 0.05,
+      "fixed": false
+    }
+  ],
+  "poses": []
+}

@@ -1,3 +1,4 @@
+import { DIRECTIONS } from '../src/core/document.ts'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -9,7 +10,7 @@ import { DOMParser } from '@xmldom/xmldom'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const sourcePath = path.join(root, 'src', 'main.ts')
 const source = readFileSync(sourcePath, 'utf8')
-const gameSbc = process.env.SE_MECHANICAL_SBC ?? (process.env.SE_CONTENT_ROOT ? path.join(process.env.SE_CONTENT_ROOT, 'Data/CubeBlocks/CubeBlocks_Mechanical.sbc') : '')
+const gameSbc = process.env.SE_MECHANICAL_SBC ?? 'D:/SteamLibrary/steamapps/common/SpaceEngineers/Content/Data/CubeBlocks/CubeBlocks_Mechanical.sbc'
 if (!existsSync(gameSbc)) {
   console.log(`SKIP: local Space Engineers mechanical definitions not found: ${gameSbc}`)
   process.exit(0)
@@ -17,7 +18,7 @@ if (!existsSync(gameSbc)) {
 
 const sourceFile = ts.createSourceFile(sourcePath, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS)
 const required = new Set([
-  'DIRECTIONS', 'MOUNT_FACE_LABEL', 'cross', 'dot', 'faceForDirection', 'spinDirection', 'jointPivot',
+  'MOUNT_FACE_LABEL', 'cross', 'dot', 'faceForDirection', 'spinDirection', 'jointPivot',
   'blockExtents', 'vectorForBlockFace', 'faceLabelForGridNormal', 'mountFacesFor', 'mountFaceFacing', 'fullMountPoint',
   'mountPointsFor', 'defaultMountFace', 'oppositeMountFace', 'orientationsForMountFace',
   'mountPointCorners', 'mountAreasOverlap', 'mountAreaOverlapScore', 'blockCells', 'gridFaceContactNormals', 'transformPlacementDirection',
@@ -35,7 +36,9 @@ for (const name of required) assert.ok(snippets.some((snippet) => snippet.includ
 const compiled = ts.transpileModule(snippets.join('\n'), {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
 }).outputText
-const context = vm.createContext({ console })
+const context = vm.createContext({ console, DIRECTIONS })
+// The extracted functions read the production lookup, including after fixture changes.
+Object.defineProperty(context,'mountIndex',{get:()=>new Map(context.catalog.map(b=>[b.type+'/'+b.subtype,b]))})
 vm.runInContext(compiled, context, { filename: sourcePath })
 
 const doc = new DOMParser().parseFromString(readFileSync(gameSbc, 'utf8'), 'application/xml')

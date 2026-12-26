@@ -1,0 +1,69 @@
+#operation-guide {
+  width: min(830px,94vw); max-height: 85vh; padding: 0; color: var(--text);
+  background: #151e22; border: 1px solid #58727e; border-radius: 5px; color-scheme: dark
+}
+#operation-guide[open] { display:flex; flex-direction:column }
+#operation-guide::backdrop { background:#050b10ac }
+#operation-guide header { display:flex; align-items:center; gap:16px; padding:12px 16px; border-bottom:1px solid var(--ui-line) }
+#operation-guide input { flex:1; height:32px; padding-inline:10px; background:#0d1519; border:1px solid #516770; border-radius:3px; font-size:13px }
+#operation-guide :focus-visible { outline:2px solid var(--ui-focus) }
+#operation-guide .guide-body { overflow:auto; padding:0 18px 14px; scrollbar-color:#53727d transparent }
+#operation-guide h3 { color:var(--ui-action); font-size:14px; margin:17px 0 5px }
+#operation-guide section div:not([hidden]) { display:grid; grid-template-columns:155px 1fr; padding:7px 0; border-bottom:1px solid #28363b; font:13px/1.6 Arial,"Microsoft YaHei",sans-serif }
+#operation-guide kbd { font:600 13px/1.6 var(--mono); color:var(--ui-focus) }
+#operation-guide p { padding:10px 16px; font-size:13px }
+#app #open-guide { color:var(--ui-focus); margin-left:auto; flex:none }
+#app #open-guide ~ span:last-child { margin-left:0 }
+#app .joint-limits label { display:grid; grid-template-columns:minmax(0,1fr); color:var(--ui-label); font-size:12px }
+#app .joint-limits input { height:28px; font-size:13px }
+#app .joint-fix { height:28px }
+#app #term-search { min-width: 0 }
+#app #term-search::placeholder { color: #aec1c8 }
+#app #term-detail .drive-row input[type=number] { font-size:13px; font-variant-numeric:tabular-nums }
+#app #paint-panel { padding: 10px 12px }
+#app #paint-panel header { margin:0 0 6px }
+#app #paint-panel .paint-apply { gap:6px }
+#app #paint-panel .paint-apply button { flex:1 }
+#app #paint-panel p { font-size:12px; line-height:1.45; margin:6px 0; color:#bdd2db }
+#app #paint-panel h4 { margin:10px 0 4px; font-size:12px }
+#app #paint-panel div { margin-block:5px }
+#app #paint-panel #swatches { margin-top:10px }
+#app #paint-panel #swatches button { height:clamp(26px,4vh,40px); width:100%; aspect-ratio:auto }
+#app #paint-panel #swatches button[aria-pressed=true] { box-shadow:inset 0 0 0 1px #09131c }
+#app #paint-panel #channels input { height:22px; padding:0 }
+#app #paint-panel input::placeholder { color:var(--ui-label) }
+#app #paint-panel input[type=checkbox] { accent-color:var(--ui-focus) }
+#app #open-paint[aria-pressed=true] { background:var(--ui-selected); color:var(--ui-focus) }
+#app .left .content-settings summary { display:list-item }
+#app .collision-status { font-size:11px!important }
+@media (max-height:800px) {
+  #app #paint-panel :is(input:not([type=checkbox]),select,.btn) { height:28px }
+  #app #paint-panel #channels input { height:18px }
+  #app #paint-panel #swatches { gap:5px }
+}
+@media (max-width:1200px) {
+  #app .statusbar { gap:7px }
+  #app .statusbar > span:last-child { display:none }
+}
+#content-state { float:right; color:var(--ui-label); font-size:11px }
+#operation-guide input::placeholder { color:#a8bcc4 }
+#display-panel .display-heading { color:#a8c4cf; font-size:12px; font-weight:600 }
+#display-panel .quality-hint { color:#b7cdd7; font-size:11px }
+#dlc-dialog h2 { margin:0 0 8px; font-size:17px }
+#dlc-dialog #dlc-list { scrollbar-color:#49616b transparent }
+.modal-backdrop .form-modal :is(input,select,textarea,.btn) { font-size:12px }
+.modal-backdrop .form-modal .field > span { font-size:12px; color:var(--ui-label) }
+.modal-backdrop .form-modal .primary { background:var(--ui-action); color:#17191b }
+.space-panel[open] { overflow:auto; max-height:calc(100vh - 136px); padding:14px; color-scheme:dark; scrollbar-color:#53727d transparent }
+.space-panel input { color:var(--text); border:1px solid #55707e; background:#11191c; border-radius:3px; padding:5px }
+.space-panel pre { max-height:calc(100vh - 435px); scrollbar-color:#53727d transparent; overscroll-behavior:contain }
+.space-panel p { margin:8px 0 }
+.perf-panel { overflow:auto }
+#app .statusbar #selection-status { min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+#app #open-guide { font-size:12px; height:23px }
+#app #collision-notice { color:#ffba90; border:1px solid #98694e; background:#362921; height:22px; flex:none }
+#collision-info { width:min(440px,90vw); background:#172023; color:var(--text); padding:18px; border:1px solid var(--ui-line); border-radius:4px }
+#collision-info::backdrop { background:#071118a6 }
+#collision-info p { font-size:13px; line-height:1.6; overflow-wrap:anywhere }
+#collision-info p:first-of-type { color:#ffba90 }
+#build-menu .build-items > button > img:not([src]) { visibility: hidden }

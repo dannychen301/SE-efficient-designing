@@ -1,0 +1,50 @@
+import {pathToFileURL} from 'node:url'
+import {mkdirSync} from 'node:fs'
+const {chromium}=await import(pathToFileURL(process.env.SEDE_PLAYWRIGHT||'.bench/node_modules/playwright-core/index.mjs').href)
+mkdirSync('.bench',{recursive:true})
+import {createServer} from 'vite'
+import assert from 'node:assert/strict'
+const server=await createServer({server:{port:5262,strictPort:true,host:'127.0.0.1',hmr:false},cacheDir:'node_modules/.vite-dlc'})
+await server.listen()
+process.env.TMP=process.env.TEMP=process.cwd()+'/.bench'
+let browser
+try{
+browser=await chromium.launch({channel:'msedge',args:['--enable-unsafe-swiftshader']})
+const p=await browser.newPage({viewport:{width:1366,height:768}})
+p.setDefaultTimeout(5000)
+const errors=[];p.on('pageerror',e=>errors.push(e.message))
+await p.goto('http://127.0.0.1:5262/')
+await p.waitForFunction(()=>/\/[1-9]/.test(document.getElementById('dlc-open')?.textContent||''),null,{timeout:30000})
+await p.screenshot({path:'.bench/dlc-.png'})
+await p.keyboard.press('g')
+await p.waitForTimeout(300)
+await p.screenshot({path:'.bench/dlc-g-.png'})
+console.log(await p.locator('#dlc-open').innerText())
+
+const button=p.locator('#build-menu #dlc-open')
+const count=async()=>parseInt(await p.locator('#build-menu aside button').first().locator('small').innerText())
+await button.click();await p.click('#dlc-all');await p.click('#dlc-apply')
+const total=await count()
+await button.click();await p.click('#dlc-none');await p.click('#dlc-apply')
+assert.ok(await count()<total)
+console.log('DLC',total,await count())
+const card=p.locator('.build-items > button').first()
+await card.click()
+await p.locator('.build-detail button').click()
+await p.locator('#build-menu aside button[title="收藏"]').click()
+assert.equal(await p.locator('.build-items > button').count(),1)
+await card.dblclick()
+await p.waitForTimeout(150)
+await p.keyboard.press('g')
+await p.locator('#build-menu aside button[title="最近"]').click()
+assert.equal(await p.locator('.build-items > button').count(),1)
+console.log('favorite + recent passed')
+await p.keyboard.press('Escape')
+await p.click('#add-grid')
+await p.selectOption('.form-modal select','Small')
+await p.click('.form-modal button[type=submit]')
+assert.ok(await p.locator('#tree').getByText('网格 2',{exact:false}).count()>0)
+await p.click('#undo')
+assert.equal(await p.locator('#tree').getByText('网格 2',{exact:false}).count(),0)
+console.log('grid add + undo passed');assert.deepEqual(errors,[])
+}finally{await browser?.close();await server.close()}

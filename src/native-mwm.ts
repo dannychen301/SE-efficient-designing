@@ -12,6 +12,7 @@ export type NativeMwm = {
   normals: Float32Array
   uvs: Float32Array
   parts: NativeMwmPart[]
+  subparts?: ReturnType<typeof parseNativeDummies>
   geometryAsset?: string
   patternScale: number
 }
@@ -149,7 +150,7 @@ function readParts(reader: BinaryReader, version: number) {
 }
 
 /** Parse the current (tag-offset) MWM version family used by vanilla SE1. */
-export function parseNativeMwm(buffer: ArrayBuffer): NativeMwm {
+function sections(buffer:ArrayBuffer){
   const reader = new BinaryReader(buffer)
   const signature = reader.string()
   if (!signature) throw new Error('MWM 文件没有有效签名。')
@@ -167,6 +168,29 @@ export function parseNativeMwm(buffer: ArrayBuffer): NativeMwm {
     if (reader.string() !== tag) throw new Error(`MWM 区段标签 ${tag} 不匹配。`)
     return true
   }
+  return {reader,seek,version}
+}
+export function parseNativeDummies(buffer:ArrayBuffer){
+  const {reader,seek}=sections(buffer)
+  const out:{name:string;matrix:number[];file:string}[]=[]
+  if(!seek('Dummies'))return out
+  const count=reader.count('Dummies')
+  if(count>4096)throw new Error('模型标记数异常')
+  for(let i=0;i<count;i++){
+    const name=reader.string()
+    const matrix=Array.from({length:16},()=>reader.f32())
+    const n=reader.count('properties')
+    let file=''
+    for(let j=0;j<n;j++){
+      const key=reader.string(),value=reader.string()
+      if(key.toLowerCase()==='file')file=value
+    }
+    if(matrix.every(Number.isFinite))out.push({name,matrix,file})
+  }
+  return out
+}
+export function parseNativeMwm(buffer: ArrayBuffer): NativeMwm {
+  const {reader,seek,version}=sections(buffer)
   const model: NativeMwm = { version,positions:new Float32Array(),normals:new Float32Array(),uvs:new Float32Array(),parts:[],patternScale:1 }
   if (seek('Vertices')) model.positions = readPositions(reader)
   if (seek('Normals')) model.normals = readNormals(reader)
