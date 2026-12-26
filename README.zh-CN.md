@@ -4,6 +4,18 @@
 
 SEDE 让你在游戏外搭建《太空工程师》一代的舰船和机械装置。可以把一组方块存成可复用的零件，拖动铰链检查舱门开合，再把选好的姿态导出为游戏蓝图。
 
+## AI 照着 AI 生成的概念图，搭出了这架红隼
+
+**红隼 K-27 的参考图由 AI 生成。AI 对照图中的俯视、侧视和后视角，自己选方块、定位置、调朝向和配色，再通过 SEDE 的 MCP 接口搭出整架飞机，共 713 个方块。**
+
+| AI 生成的多视角概念图 | AI 通过 MCP 搭建的模型 · SEDE 视窗截图 |
+| --- | --- |
+| ![AI 生成的多视角概念图](docs/media/concept.png) | ![AI 通过 MCP 搭建的模型 · SEDE 视窗截图](examples/kestrel-k27/rearIso.jpg) |
+
+看机翼上的橙色箭纹。为了适应半米一格的小网格，AI 用阶梯状色块拼出斜线，还把翼根略向后收，给反推喷口留出空间。整机通过放置预检后，AI 一次性写入全部方块，检查连接、推力和碰撞，再导出可编辑的 SEDE 工程与游戏蓝图。
+
+[查看 MCP 构建脚本](scripts/test-kestrel.mjs) · [Kestrel-K27.sede.json](examples/kestrel-k27/Kestrel-K27.sede.json) · [bp.sbc](examples/kestrel-k27/bp.sbc)
+
 ![红隼 K-27 的中文工作区](docs/media/workspace-zh.png)
 
 ## 从红隼开始

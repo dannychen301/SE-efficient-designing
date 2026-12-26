@@ -4,6 +4,18 @@
 
 Design a ship, check a mechanism and export a **Space Engineers 1** blueprint without launching the game. SEDE runs locally. Switch between **English** and **中文** in the top bar.
 
+## From AI concept art to a 713-block interceptor
+
+**An AI agent built the Kestrel K-27 through SEDE’s MCP tools using an AI-generated concept sheet as its reference. It chose the blocks and specified the position, orientation and color of all 713 pieces.**
+
+| AI-generated concept sheet | AI-built model via MCP · SEDE viewport capture |
+| --- | --- |
+| ![AI-generated concept sheet](docs/media/concept.png) | ![AI-built model via MCP · SEDE viewport capture](examples/kestrel-k27/rearIso.jpg) |
+
+Look at the orange wing chevrons. The agent used stepped color patterns to fit the half-meter grid and shifted the wing roots back to clear the braking thrusters. After a placement preview, it committed the entire ship in one batch, checked connections, thrust and collisions, then exported an editable SEDE project and a game blueprint.
+
+[Explore the MCP build script](scripts/test-kestrel.mjs) · [Kestrel-K27.sede.json](examples/kestrel-k27/Kestrel-K27.sede.json) · [bp.sbc](examples/kestrel-k27/bp.sbc)
+
 ![Kestrel K-27 in the assembly workspace with a grid tree, 3D viewport and timeline](docs/media/workspace.png)
 
 ## Open your first design

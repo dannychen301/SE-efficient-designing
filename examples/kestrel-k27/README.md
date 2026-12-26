@@ -1,5 +1,9 @@
 # Kestrel K-27 太空截击机
 
+**这架飞机由 AI 参照 AI 生成的[多视角概念图](https://github.com/dannychen301/SE-efficient-designing/blob/main/docs/media/concept.png)，通过 SEDE 的 MCP 接口自主搭建。** AI 为 713 个方块指定了型号、位置、朝向和颜色，预检后一次性写入全机，再导出下方示例文件。
+
+[构建脚本](../../scripts/test-kestrel.mjs)记录了这套方块布局和 MCP 调用。运行脚本可以复现搭建过程，无需重新生成概念图。
+
 ![SEDE 视窗截图](profile.jpg)
 
 用 SEDE 的「打开工程」选择 Kestrel-K27.sede.json 可以继续编辑。要检查游戏蓝图，请在空白工程里用「导入蓝图」打开 bp.sbc。若要在游戏里试飞，将 bp.sbc 单独放入本地蓝图库下的新目录，避免覆盖已有同名蓝图。建议从太空零重力创造模式开始。
@@ -19,4 +23,4 @@ MCP 预检后一次提交全机，导出工程与 SBC。工程逐块核对类型
 
 ## 复现
 
-主工程连接原版 Content 后，在项目根目录运行 `node scripts/run-mcp-test.mjs --kestrel`。测试使用独立 Chrome 配置和本机 5247 端口，输出到 .bench/K27。每次创建新实体 ID，比较设计时以方块参数为准。交付压缩包另附概念原图、check.json 和 timings.json。后者按调用顺序记录毫秒，四次成功的 build_batch 依次为 2048 块压力预检、全机预检、全机写入和已有翼尖扩建预检。
+主工程连接原版 Content 后，在项目根目录运行 `node scripts/run-mcp-test.mjs --kestrel`。测试使用独立 Chrome 配置和本机 5247 端口，输出到 .bench/K27。每次创建新实体 ID，比较设计时以方块参数为准。
